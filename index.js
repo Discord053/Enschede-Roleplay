@@ -121,6 +121,30 @@ client.once(
             `✅ Gebruiker gevonden: ${testUser.username}`
         );
 
+        await testUser.send({
+
+            embeds: [
+
+                new EmbedBuilder()
+
+                    .setColor("#22c55e")
+
+                    .setTitle(
+                        "🎉 Test DM"
+                    )
+
+                    .setDescription(
+
+                        "Als je dit bericht ziet werkt het DM systeem correct."
+
+                    )
+
+                    .setTimestamp()
+
+            ]
+
+        });
+
     }
 );
 
