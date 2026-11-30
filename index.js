@@ -82,12 +82,84 @@ for (const file of commandFiles) {
     client.commands.set(command.data.name, command);
 }
 
+async function checkApplications() {
+
+    const acceptedApplications =
+        await Application.find({
+
+            status: "Geaccepteerd",
+
+            dmSent: false
+
+        });
+
+    for (const application of acceptedApplications) {
+
+        const user =
+            await client.users.fetch(
+                application.discordId
+            );
+
+        await user.send({
+
+            embeds: [
+
+                new EmbedBuilder()
+
+                    .setColor("#22c55e")
+
+                    .setTitle(
+                        "🎉 Sollicitatie Geaccepteerd"
+                    )
+
+                    .setDescription(
+
+                        `Hallo ${application.discordUsername},
+
+Gefeliciteerd!
+
+Jouw sollicitatie voor ${application.department} is geaccepteerd.
+
+Binnenkort zal een managementlid contact met je opnemen.
+
+Welkom bij Enschede Roleplay!`
+
+                    )
+
+                    .setTimestamp()
+
+            ]
+
+        });
+
+        application.dmSent = true;
+
+        await application.save();
+
+    }
+
+}
+
 client.once(
     Events.ClientReady,
     async () => {
 
         console.log(
             `✅ ${client.user.tag} is online!`
+        );
+
+        await checkApplications();
+
+        setInterval(
+
+            async () => {
+
+                await checkApplications();
+
+            },
+
+            10000
+
         );
 
         const applications =
