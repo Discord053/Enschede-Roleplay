@@ -115,6 +115,59 @@ client.once(
 
             });
 
+        for (const application of rejectedApplications) {
+
+            const user =
+                await client.users.fetch(
+                    application.discordId
+                );
+
+            await user.send({
+
+                embeds: [
+
+                    new EmbedBuilder()
+
+                        .setColor("#ef4444")
+
+                        .setTitle(
+                            "📩 Sollicitatie Afgewezen"
+                        )
+
+                        .setDescription(
+
+                            `Hallo ${application.discordUsername},
+
+Bedankt voor jouw interesse in Enschede Roleplay.
+
+Na beoordeling hebben wij besloten jouw sollicitatie niet verder in behandeling te nemen.
+
+Je bent altijd welkom om in de toekomst opnieuw te solliciteren.
+
+Met vriendelijke groet,
+
+Enschede Roleplay Recruitment`
+
+                        )
+
+                        .setTimestamp()
+
+                ]
+
+            });
+
+            application.dmSent = true;
+
+            await application.save();
+
+            console.log(
+
+                `✅ Afwijs DM verzonden naar ${application.discordUsername}`
+
+            );
+
+        }
+
         console.log(
 
             `✅ ${rejectedApplications.length} afgewezen sollicitaties zonder DM gevonden`
