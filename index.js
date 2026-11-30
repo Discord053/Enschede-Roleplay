@@ -106,6 +106,21 @@ client.once(
 
             });
 
+        const rejectedApplications =
+            await Application.find({
+
+                status: "Afgewezen",
+
+                dmSent: false
+
+            });
+
+        console.log(
+
+            `✅ ${rejectedApplications.length} afgewezen sollicitaties zonder DM gevonden`
+
+        );
+
         acceptedApplications.forEach(
 
             application => {

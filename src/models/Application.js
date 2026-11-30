@@ -46,6 +46,11 @@ const applicationSchema =
 
         },
 
+        rejectionReason: {
+            type: String,
+            default: ""
+        },
+
         createdAt: {
 
             type: Date,
