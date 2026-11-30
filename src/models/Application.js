@@ -1,89 +1,63 @@
 const mongoose = require("mongoose");
 
-const applicationSchema = new mongoose.Schema({
+const applicationSchema =
+    new mongoose.Schema({
 
-    robloxUsername: {
-        type: String,
-        required: true
-    },
+        robloxUsername: String,
 
-    discordUsername: {
-        type: String,
-        required: true
-    },
+        discordUsername: String,
 
-    position: {
-        type: String,
-        required: true
-    },
+        discordId: String,
 
-    motivation: {
-        type: String,
-        required: true
-    },
+        age: String,
 
-    status: {
-        type: String,
-        default: "In Behandeling"
-    },
+        country: String,
 
-    createdAt: {
-        type: Date,
-        default: Date.now
-    },
-    discordId: {
-        type: String,
-        default: ""
-    },
+        availability: String,
 
-    age: {
-        type: String,
-        default: ""
-    },
+        department: String,
 
-    country: {
-        type: String,
-        default: ""
-    },
+        position: String,
 
-    availability: {
-        type: String,
-        default: ""
-    },
+        motivation: String,
 
-    department: {
-        type: String,
-        default: ""
-    },
+        experience: String,
 
-    experience: {
-        type: String,
-        default: ""
-    },
+        conflictHandling: String,
 
-    conflictHandling: {
-        type: String,
-        default: ""
-    },
+        whyYou: String,
 
-    whyYou: {
-        type: String,
-        default: ""
-    },
+        extraInfo: String,
 
-    extraInfo: {
-        type: String,
-        default: ""
-    },
+        status: {
 
-    staffMessage: {
-        type: String,
-        default: ""
-    }
+            type: String,
 
-});
+            default:
+                "In Behandeling"
 
-module.exports = mongoose.model(
-    "Application",
-    applicationSchema
-);
+        },
+
+        dmSent: {
+
+            type: Boolean,
+
+            default: false
+
+        },
+
+        createdAt: {
+
+            type: Date,
+
+            default: Date.now
+
+        }
+
+    });
+
+module.exports =
+    mongoose.model(
+        "Application",
+        applicationSchema
+    );

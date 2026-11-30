@@ -5,6 +5,9 @@ const path = require("path");
 const { QuickDB } = require("quick.db");
 const mongoose = require("mongoose");
 
+const Application =
+    require("./src/models/Application");
+
 const db = new QuickDB();
 
 const {
@@ -79,12 +82,40 @@ for (const file of commandFiles) {
     client.commands.set(command.data.name, command);
 }
 
-client.once(Events.ClientReady, () => {
+client.once(
+    Events.ClientReady,
+    async () => {
 
-    console.log("KANKERTEST");
-    console.log(`✅ ${client.user.tag} is online!`);
+        console.log(
+            `✅ ${client.user.tag} is online!`
+        );
 
-});
+        const applications =
+            await Application.find();
+
+        console.log(
+            `✅ ${applications.length} sollicitaties gevonden`
+        );
+
+        const acceptedApplications =
+            await Application.find({
+
+                status: "Geaccepteerd",
+
+                dmSent: false
+
+            });
+
+        console.log(
+
+            `✅ ${acceptedApplications.length} geaccepteerde sollicitaties zonder DM gevonden`
+
+        );
+
+    }
+);
+
+
 
 //WELCOME MESSAGE
 
