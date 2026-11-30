@@ -112,6 +112,15 @@ client.once(
 
         );
 
+        const testUser =
+            await client.users.fetch(
+                "835494467112271882"
+            );
+
+        console.log(
+            `✅ Gebruiker gevonden: ${testUser.username}`
+        );
+
     }
 );
 
