@@ -174,6 +174,10 @@ Welkom bij Enschede Roleplay!`
 
             });
 
+            application.dmSent = true;
+
+            await application.save();
+
             console.log(
 
                 `✅ DM verzonden naar ${application.discordUsername}`
