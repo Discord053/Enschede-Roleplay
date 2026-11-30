@@ -27,6 +27,10 @@ const {
 const transcripts = require("discord-html-transcripts");
 
 const config = require("./src/config/config");
+console.log(
+    "URI:",
+    process.env.MONGODB_URI
+);
 mongoose.connect(
     process.env.MONGODB_URI
 )
