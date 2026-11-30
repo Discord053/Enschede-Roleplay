@@ -31,7 +31,7 @@ mongoose.connect(
     process.env.MONGODB_URI
 )
     .then(() => {
-
+        console.log("GITHUB TEST");
         console.log(
             "✅ MongoDB verbonden"
         );
