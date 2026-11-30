@@ -106,6 +106,20 @@ client.once(
 
             });
 
+        acceptedApplications.forEach(
+
+            application => {
+
+                console.log(
+
+                    `🎉 Kandidaat gevonden: ${application.discordUsername}`
+
+                );
+
+            }
+
+        );
+
         console.log(
 
             `✅ ${acceptedApplications.length} geaccepteerde sollicitaties zonder DM gevonden`
