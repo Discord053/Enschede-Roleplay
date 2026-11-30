@@ -214,6 +214,9 @@ Bedankt voor jouw interesse in Enschede Roleplay.
 
 Na beoordeling hebben wij besloten jouw sollicitatie niet verder in behandeling te nemen.
 
+**Reden:**
+${application.rejectionReason || "Geen reden opgegeven."}
+
 Je bent altijd welkom om in de toekomst opnieuw te solliciteren.
 
 Met vriendelijke groet,
