@@ -1,0 +1,30 @@
+{
+  "files": {
+    ".env": "8c01c7fc482d655b",
+    "deploy-commands.js": "885bf912fa6d4719",
+    "index.js": "40c13814e3fa0aa4",
+    "package-lock.json": "ec3efdb529b15560",
+    "package.json": "87e7c9672d040dc4",
+    "src/buttons/sollicitaties/developer.js": "7b5ed3d046f7483d",
+    "src/buttons/sollicitaties/staff.js": "f8f9b7642162af35",
+    "src/buttons/sollicitaties/support.js": "5c859c000ae67966",
+    "src/commands/accept-suggestie.js": "7ebbd9d6125a961c",
+    "src/commands/add.js": "2bb6dbd1eb26d689",
+    "src/commands/announce.js": "b1cba60d05668491",
+    "src/commands/bug.js": "9b82405a5e70891a",
+    "src/commands/changelog.js": "d22e2d44666e8260",
+    "src/commands/giveaway-reroll.js": "0eab472081e3eecb",
+    "src/commands/giveaway-start.js": "f9694f334d0a9317",
+    "src/commands/membercount.js": "681b4b77d4e965a7",
+    "src/commands/reject-suggestie.js": "2290f2f7dfb58466",
+    "src/commands/remove.js": "843df8bd647af0b1",
+    "src/commands/rename.js": "bdcaeccbf20235d4",
+    "src/commands/resetticketcount.js": "2902040a50f31fd0",
+    "src/commands/setup-ticket.js": "7d18cb0f2051ea7a",
+    "src/commands/sollicitaties.js": "6aaf8ddb23392ca7",
+    "src/commands/suggestie.js": "08106276c39b52cb",
+    "src/commands/ticket.js": "0a32a97ec63d1a6e",
+    "src/config/config.js": "8a61b4db7bed6e25",
+    "src/utils/permissions.js": "2568299d2faac3a8"
+  }
+}
