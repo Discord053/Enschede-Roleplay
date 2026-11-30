@@ -135,29 +135,52 @@ client.once(
             `✅ Gebruiker gevonden: ${testUser.username}`
         );
 
-        await testUser.send({
+        for (const application of acceptedApplications) {
 
-            embeds: [
+            const user =
+                await client.users.fetch(
+                    application.discordId
+                );
 
-                new EmbedBuilder()
+            await user.send({
 
-                    .setColor("#22c55e")
+                embeds: [
 
-                    .setTitle(
-                        "🎉 Test DM"
-                    )
+                    new EmbedBuilder()
 
-                    .setDescription(
+                        .setColor("#22c55e")
 
-                        "Als je dit bericht ziet werkt het DM systeem correct."
+                        .setTitle(
+                            "🎉 Sollicitatie Geaccepteerd"
+                        )
 
-                    )
+                        .setDescription(
 
-                    .setTimestamp()
+                            `Hallo ${application.discordUsername},
 
-            ]
+Gefeliciteerd!
 
-        });
+Jouw sollicitatie voor ${application.department} is geaccepteerd.
+
+Binnenkort zal een managementlid contact met je opnemen.
+
+Welkom bij Enschede Roleplay!`
+
+                        )
+
+                        .setTimestamp()
+
+                ]
+
+            });
+
+            console.log(
+
+                `✅ DM verzonden naar ${application.discordUsername}`
+
+            );
+
+        }
 
     }
 );
