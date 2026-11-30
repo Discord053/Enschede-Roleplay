@@ -51,6 +51,11 @@ const applicationSchema =
             default: ""
         },
 
+        acceptanceMessage: {
+            type: String,
+            default: ""
+        },
+
         createdAt: {
 
             type: Date,
