@@ -1,0 +1,5 @@
+node_modules/
+.env
+.bothosting/
+.vscode/
+json.sqlite
