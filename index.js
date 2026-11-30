@@ -120,9 +120,11 @@ Gefeliciteerd!
 
 Jouw sollicitatie voor ${application.department} is geaccepteerd.
 
-Binnenkort zal een managementlid contact met je opnemen.
+**Bericht van Management:**
 
-Welkom bij Enschede Roleplay!`
+${application.acceptanceMessage || "Welkom bij Enschede Roleplay!"}
+
+Binnenkort zal een managementlid contact met je opnemen.`
 
                     )
 
