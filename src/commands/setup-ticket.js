@@ -63,7 +63,7 @@ module.exports = {
                     msg.author.id === interaction.client.user.id &&
                     msg.embeds.length > 0 &&
                     msg.embeds[0].title ===
-                    "🎫 Flow Roleplay Support"
+                    "🎫 Reallife Roleplay Support"
             );
 
         if (existingPanel) {
@@ -78,9 +78,9 @@ module.exports = {
 
         const embed = new EmbedBuilder()
             .setColor("#0099ff")
-            .setTitle("🎫 Flow Roleplay Support")
+            .setTitle("🎫 Reallife Roleplay Support")
             .setDescription(
-                `Welkom bij het Flow Roleplay ticketsysteem.
+                `Welkom bij het Reallife Roleplay ticketsysteem.
 
 Selecteer hieronder waarvoor je ondersteuning nodig hebt.
 
@@ -98,7 +98,7 @@ Klik op het dropdown-menu hieronder om een ticket te openen.`
                 })
             )
             .setFooter({
-                text: "Flow Roleplay Support System"
+                text: "Reallife Roleplay Support System"
             })
             .setTimestamp();
 

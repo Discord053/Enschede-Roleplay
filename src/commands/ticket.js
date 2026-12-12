@@ -14,10 +14,10 @@ module.exports = {
 
         const embed = new EmbedBuilder()
             .setColor("#00b0f4")
-            .setTitle("🎫 Flow Roleplay Support")
+            .setTitle("🎫 Reallife Roleplay Support")
             .setDescription(
                 [
-                    "Welkom bij het Flow Roleplay ticketsysteem.",
+                    "Welkom bij het Reallife Roleplay ticketsysteem.",
                     "",
                     "Selecteer hieronder een categorie om een ticket te openen.",
                     "",
@@ -29,7 +29,7 @@ module.exports = {
                 ].join("\n")
             )
             .setFooter({
-                text: "Flow Roleplay Support System"
+                text: "Reallife Roleplay Support System"
             })
             .setTimestamp();
 
