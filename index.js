@@ -165,22 +165,24 @@ client.on(
     "voiceStateUpdate",
     async (oldState, newState) => {
 
-        const channel =
+        const logChannel =
             client.channels.cache.get(
                 config.channels.voiceLogs
             );
 
-        if (!channel) return;
+        if (!logChannel) return;
 
-        const member = newState.member;
+        const member =
+            newState.member ||
+            oldState.member;
 
-        // Join
+        // JOIN
         if (
             !oldState.channelId &&
             newState.channelId
         ) {
 
-            return channel.send({
+            return logChannel.send({
                 embeds: [
                     new EmbedBuilder()
                         .setColor("#22c55e")
@@ -194,13 +196,41 @@ client.on(
 
         }
 
-        // Leave
+        // LEAVE / VOICE KICK
         if (
             oldState.channelId &&
             !newState.channelId
         ) {
 
-            return channel.send({
+            const logs =
+                await oldState.guild.fetchAuditLogs({
+                    limit: 1
+                });
+
+            const entry =
+                logs.entries.first();
+
+            if (
+                entry &&
+                entry.executor &&
+                Date.now() - entry.createdTimestamp < 3000
+            ) {
+
+                return logChannel.send({
+                    embeds: [
+                        new EmbedBuilder()
+                            .setColor("#ef4444")
+                            .setTitle("🔨 Voice Kick")
+                            .setDescription(
+                                `${entry.executor} heeft ${member} uit voice verwijderd.`
+                            )
+                            .setTimestamp()
+                    ]
+                });
+
+            }
+
+            return logChannel.send({
                 embeds: [
                     new EmbedBuilder()
                         .setColor("#ef4444")
@@ -214,7 +244,7 @@ client.on(
 
         }
 
-        // Move
+        // MOVE
         if (
             oldState.channelId &&
             newState.channelId &&
@@ -222,13 +252,13 @@ client.on(
             newState.channelId
         ) {
 
-            return channel.send({
+            return logChannel.send({
                 embeds: [
                     new EmbedBuilder()
                         .setColor("#3b82f6")
-                        .setTitle("📞 Voice Move")
+                        .setTitle("🔄 Voice Move")
                         .setDescription(
-                            `${member} is van **${oldState.channel.name}** naar **${newState.channel.name}** gegaan.`
+                            `${member} is verplaatst van **${oldState.channel.name}** naar **${newState.channel.name}**.`
                         )
                         .setTimestamp()
                 ]
@@ -236,19 +266,19 @@ client.on(
 
         }
 
-        // Mute
+        // SELF MUTE
         if (
             oldState.selfMute !==
             newState.selfMute
         ) {
 
-            return channel.send({
+            return logChannel.send({
                 embeds: [
                     new EmbedBuilder()
                         .setColor("#f59e0b")
                         .setTitle("🎙️ Microfoon")
                         .setDescription(
-                            `${member} heeft de microfoon ${newState.selfMute
+                            `${member} heeft zichzelf ${newState.selfMute
                                 ? "**gemute**"
                                 : "**ge-unmute**"
                             }.`
@@ -259,21 +289,21 @@ client.on(
 
         }
 
-        // Deaf
+        // SELF DEAF
         if (
             oldState.selfDeaf !==
             newState.selfDeaf
         ) {
 
-            return channel.send({
+            return logChannel.send({
                 embeds: [
                     new EmbedBuilder()
                         .setColor("#8b5cf6")
                         .setTitle("🔇 Geluid")
                         .setDescription(
                             `${member} heeft zichzelf ${newState.selfDeaf
-                                ? "**onhoorbaar gemaakt**"
-                                : "**weer hoorbaar gemaakt**"
+                                ? "**gedeafed**"
+                                : "**undeafed**"
                             }.`
                         )
                         .setTimestamp()
@@ -282,13 +312,13 @@ client.on(
 
         }
 
-        // Stream
+        // STREAM
         if (
             oldState.streaming !==
             newState.streaming
         ) {
 
-            return channel.send({
+            return logChannel.send({
                 embeds: [
                     new EmbedBuilder()
                         .setColor("#ec4899")
@@ -305,13 +335,13 @@ client.on(
 
         }
 
-        // Camera
+        // CAMERA
         if (
             oldState.selfVideo !==
             newState.selfVideo
         ) {
 
-            return channel.send({
+            return logChannel.send({
                 embeds: [
                     new EmbedBuilder()
                         .setColor("#06b6d4")
@@ -320,6 +350,68 @@ client.on(
                             `${member} heeft de camera ${newState.selfVideo
                                 ? "**aangezet**"
                                 : "**uitgezet**"
+                            }.`
+                        )
+                        .setTimestamp()
+                ]
+            });
+
+        }
+
+        // SERVER MUTE
+        if (
+            oldState.serverMute !==
+            newState.serverMute
+        ) {
+
+            const logs =
+                await newState.guild.fetchAuditLogs({
+                    limit: 1
+                });
+
+            const entry =
+                logs.entries.first();
+
+            return logChannel.send({
+                embeds: [
+                    new EmbedBuilder()
+                        .setColor("#dc2626")
+                        .setTitle("🔨 Server Mute")
+                        .setDescription(
+                            `${entry?.executor || "Onbekend"} heeft ${member} ${newState.serverMute
+                                ? "**gemute**"
+                                : "**ge-unmute**"
+                            }.`
+                        )
+                        .setTimestamp()
+                ]
+            });
+
+        }
+
+        // SERVER DEAF
+        if (
+            oldState.serverDeaf !==
+            newState.serverDeaf
+        ) {
+
+            const logs =
+                await newState.guild.fetchAuditLogs({
+                    limit: 1
+                });
+
+            const entry =
+                logs.entries.first();
+
+            return logChannel.send({
+                embeds: [
+                    new EmbedBuilder()
+                        .setColor("#7c3aed")
+                        .setTitle("🔨 Server Deaf")
+                        .setDescription(
+                            `${entry?.executor || "Onbekend"} heeft ${member} ${newState.serverDeaf
+                                ? "**gedeafed**"
+                                : "**undeafed**"
                             }.`
                         )
                         .setTimestamp()

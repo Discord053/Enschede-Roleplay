@@ -26,6 +26,6 @@ module.exports = {
         supportRole: "1581137067809972348"
     },
     welcome: {
-        channel: "1581137267450318949"
+        channel: "1581414231826366634"
     }
 };
