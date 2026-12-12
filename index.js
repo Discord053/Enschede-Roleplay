@@ -122,7 +122,7 @@ Jouw sollicitatie voor ${application.department} is geaccepteerd.
 
 **Bericht van Management:**
 
-${application.acceptanceMessage || "Welkom bij Enschede Roleplay!"}
+${application.acceptanceMessage || "Welkom bij Flow Roleplay!"}
 
 Binnenkort zal een managementlid contact met je opnemen.`
 
@@ -179,7 +179,7 @@ client.on(
             new EmbedBuilder()
                 .setColor("#2ecc71")
                 .setTitle(
-                    "👋 Welkom bij Enschede Roleplay"
+                    "👋 Welkom bij Flow Roleplay"
                 )
                 .setDescription(
                     `Welkom ${member}!
@@ -260,7 +260,7 @@ client.on(Events.InteractionCreate, async interaction => {
 
         const embed = new EmbedBuilder()
             .setColor("#e67e22")
-            .setTitle("📣 Enschede Roleplay Aankondiging")
+            .setTitle("📣 Flow Roleplay Aankondiging")
             .addFields(
                 {
                     name: "📝 Titel",
@@ -317,7 +317,7 @@ client.on(Events.InteractionCreate, async interaction => {
 
         const embed = new EmbedBuilder()
             .setColor("#3498db")
-            .setTitle("📢 Enschede Roleplay Changelog")
+            .setTitle("📢 Flow Roleplay Changelog")
             .addFields(
                 {
                     name: "📦 Versie",
@@ -798,7 +798,7 @@ client.on(Events.InteractionCreate, async interaction => {
 
         const embed = new EmbedBuilder()
             .setColor("#0099ff")
-            .setTitle("🎫 Enschede Roleplay Support")
+            .setTitle("🎫 Flow Roleplay Support")
             .setDescription(
                 `Welkom ${interaction.user},
 
@@ -810,7 +810,7 @@ ${categoryName}
 ### 📌 Status
 🟢 Open
 
-Een medewerker van het Enschede Roleplay Team zal je zo snel mogelijk helpen.
+Een medewerker van het Flow Roleplay Team zal je zo snel mogelijk helpen.
 
 Gelieve geduldig te wachten en geen onnodige mentions te versturen.`
             )
@@ -818,7 +818,7 @@ Gelieve geduldig te wachten en geen onnodige mentions te versturen.`
                 interaction.guild.iconURL({ dynamic: true })
             )
             .setFooter({
-                text: "Enschede Roleplay Support System"
+                text: "Flow Roleplay Support System"
             })
             .setTimestamp();
 

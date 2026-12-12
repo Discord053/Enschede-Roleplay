@@ -63,7 +63,7 @@ module.exports = {
                     msg.author.id === interaction.client.user.id &&
                     msg.embeds.length > 0 &&
                     msg.embeds[0].title ===
-                    "🎫 Enschede Roleplay Support"
+                    "🎫 Flow Roleplay Support"
             );
 
         if (existingPanel) {
@@ -78,9 +78,9 @@ module.exports = {
 
         const embed = new EmbedBuilder()
             .setColor("#0099ff")
-            .setTitle("🎫 Enschede Roleplay Support")
+            .setTitle("🎫 Flow Roleplay Support")
             .setDescription(
-                `Welkom bij het Enschede Roleplay ticketsysteem.
+                `Welkom bij het Flow Roleplay ticketsysteem.
 
 Selecteer hieronder waarvoor je ondersteuning nodig hebt.
 
@@ -98,7 +98,7 @@ Klik op het dropdown-menu hieronder om een ticket te openen.`
                 })
             )
             .setFooter({
-                text: "Enschede Roleplay Support System"
+                text: "Flow Roleplay Support System"
             })
             .setTimestamp();
 
