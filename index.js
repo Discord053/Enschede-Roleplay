@@ -160,7 +160,175 @@ client.once(
     }
 );
 
+client.on(
+    "voiceStateUpdate",
+    async (oldState, newState) => {
 
+        const channel =
+            client.channels.cache.get(
+                config.channels.voiceLogs
+            );
+
+        if (!channel) return;
+
+        const member = newState.member;
+
+        // Join
+        if (
+            !oldState.channelId &&
+            newState.channelId
+        ) {
+
+            return channel.send({
+                embeds: [
+                    new EmbedBuilder()
+                        .setColor("#22c55e")
+                        .setTitle("📞 Voice Join")
+                        .setDescription(
+                            `${member} heeft **${newState.channel.name}** gejoint.`
+                        )
+                        .setTimestamp()
+                ]
+            });
+
+        }
+
+        // Leave
+        if (
+            oldState.channelId &&
+            !newState.channelId
+        ) {
+
+            return channel.send({
+                embeds: [
+                    new EmbedBuilder()
+                        .setColor("#ef4444")
+                        .setTitle("📞 Voice Leave")
+                        .setDescription(
+                            `${member} heeft **${oldState.channel.name}** verlaten.`
+                        )
+                        .setTimestamp()
+                ]
+            });
+
+        }
+
+        // Move
+        if (
+            oldState.channelId &&
+            newState.channelId &&
+            oldState.channelId !==
+            newState.channelId
+        ) {
+
+            return channel.send({
+                embeds: [
+                    new EmbedBuilder()
+                        .setColor("#3b82f6")
+                        .setTitle("📞 Voice Move")
+                        .setDescription(
+                            `${member} is van **${oldState.channel.name}** naar **${newState.channel.name}** gegaan.`
+                        )
+                        .setTimestamp()
+                ]
+            });
+
+        }
+
+        // Mute
+        if (
+            oldState.selfMute !==
+            newState.selfMute
+        ) {
+
+            return channel.send({
+                embeds: [
+                    new EmbedBuilder()
+                        .setColor("#f59e0b")
+                        .setTitle("🎙️ Microfoon")
+                        .setDescription(
+                            `${member} heeft de microfoon ${newState.selfMute
+                                ? "**gemute**"
+                                : "**ge-unmute**"
+                            }.`
+                        )
+                        .setTimestamp()
+                ]
+            });
+
+        }
+
+        // Deaf
+        if (
+            oldState.selfDeaf !==
+            newState.selfDeaf
+        ) {
+
+            return channel.send({
+                embeds: [
+                    new EmbedBuilder()
+                        .setColor("#8b5cf6")
+                        .setTitle("🔇 Geluid")
+                        .setDescription(
+                            `${member} heeft zichzelf ${newState.selfDeaf
+                                ? "**onhoorbaar gemaakt**"
+                                : "**weer hoorbaar gemaakt**"
+                            }.`
+                        )
+                        .setTimestamp()
+                ]
+            });
+
+        }
+
+        // Stream
+        if (
+            oldState.streaming !==
+            newState.streaming
+        ) {
+
+            return channel.send({
+                embeds: [
+                    new EmbedBuilder()
+                        .setColor("#ec4899")
+                        .setTitle("📺 Stream")
+                        .setDescription(
+                            `${member} heeft een stream ${newState.streaming
+                                ? "**gestart**"
+                                : "**gestopt**"
+                            }.`
+                        )
+                        .setTimestamp()
+                ]
+            });
+
+        }
+
+        // Camera
+        if (
+            oldState.selfVideo !==
+            newState.selfVideo
+        ) {
+
+            return channel.send({
+                embeds: [
+                    new EmbedBuilder()
+                        .setColor("#06b6d4")
+                        .setTitle("📹 Camera")
+                        .setDescription(
+                            `${member} heeft de camera ${newState.selfVideo
+                                ? "**aangezet**"
+                                : "**uitgezet**"
+                            }.`
+                        )
+                        .setTimestamp()
+                ]
+            });
+
+        }
+
+    }
+);
 
 //WELCOME MESSAGE
 

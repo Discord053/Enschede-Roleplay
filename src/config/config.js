@@ -6,7 +6,8 @@ module.exports = {
         ticketSetup: "1581158503375044698",
         changelog: "1581137229147934770",
         announcements: "1581137202585407639",
-        botErrors: "1581354371680178366"
+        botErrors: "1581354371680178366",
+        voiceLogs: "1581137376078733424"
     },
 
     permissions: {
